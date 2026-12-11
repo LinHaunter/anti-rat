@@ -12,12 +12,13 @@ public partial class App : System.Windows.Application
 
     protected override void OnStartup(System.Windows.StartupEventArgs e)
     {
+        var check = e.Args.Length >= 2 && e.Args[0] == "--check";
         if (!File.Exists(Path.Combine(AppContext.BaseDirectory, "Rules", "rules.json")))
         {
-            System.Windows.MessageBox.Show("Rules folder is missing. Unpack the whole zip.", "anti-rat");
+            if (!check) System.Windows.MessageBox.Show("Rules folder is missing. Unpack the whole zip.", "anti-rat");
             Environment.Exit(1);
         }
-        if (e.Args.Length >= 2 && e.Args[0] == "--check")
+        if (check)
         {
             var detector = new Detector(Rules.Load());
             var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true };
