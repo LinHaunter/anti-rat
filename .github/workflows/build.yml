@@ -8,6 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -16,17 +17,19 @@ jobs:
       - run: dotnet publish anti-rat.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
       - name: test
         shell: pwsh
+        timeout-minutes: 15
         run: |
           New-Item -ItemType Directory test | Out-Null
           [IO.File]::WriteAllText("$PWD\test\sample.exe", "MZ<Xwormmm>" + ("A" * 2000))
           $hidden = [byte[]](0x4D,0x5A,0x90,0x00) + [Text.Encoding]::ASCII.GetBytes("<Xwormmm>" + ("A" * 2000))
           [IO.File]::WriteAllText("$PWD\test\encoded.exe", "MZ" + [Convert]::ToBase64String($hidden))
           Copy-Item out\anti-rat.exe test\copy.exe
-          Start-Process "$PWD\out\anti-rat.exe" -ArgumentList '--check', "`"$PWD\test`"", '"C:\Program Files"' -WorkingDirectory $PWD -Wait
+          Start-Process "$PWD\out\anti-rat.exe" -ArgumentList '--check', "`"$PWD\test`"", "`"$env:ProgramFiles\Git`"" -WorkingDirectory $PWD -PassThru | Wait-Process -Timeout 600 -ErrorAction Stop
           Get-Content report.txt
-          if (Select-String -Path report.txt -Pattern 'copy.exe') { exit 1 }
+          if (-not (Test-Path report.txt)) { exit 1 }
+          if (Select-String -Path report.txt -Pattern 'test\copy.exe' -SimpleMatch) { exit 1 }
           foreach ($name in 'sample.exe', 'encoded.exe') {
-            if (-not (Select-String -Path report.txt -Pattern $name)) { exit 1 }
+            if (-not (Select-String -Path report.txt -Pattern "test\$name" -SimpleMatch)) { exit 1 }
           }
       - uses: actions/upload-artifact@v4
         with:
