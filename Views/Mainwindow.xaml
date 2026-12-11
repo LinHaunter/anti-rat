@@ -1,0 +1,75 @@
+<Window x:Class="Antirat.Mainwindow" xmlns:local="clr-namespace:Antirat" Icon="/Assets/app.ico" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="anti-rat" Width="960" Height="560" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="{StaticResource back}">
+    <Window.Resources>
+        <DataTemplate x:Key="row">
+                        <Border BorderBrush="{StaticResource line}" BorderThickness="0,0,0,1" Padding="0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" /><ColumnDefinition Width="*" /><ColumnDefinition Width="190" /><ColumnDefinition Width="80" /><ColumnDefinition Width="100" /><ColumnDefinition Width="90" /><ColumnDefinition Width="180" />
+                                </Grid.ColumnDefinitions>
+                                <Image Source="{Binding Icon}" Width="40" Height="40" HorizontalAlignment="Left" />
+                                <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" Opacity="0.65" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding Family}" ToolTip="{Binding Family}" />
+                                <TextBlock Grid.Column="3" Text="{Binding Size}" />
+                                <TextBlock Grid.Column="4" Text="{Binding Date}" />
+                                <TextBlock Grid.Column="5" Text="{Binding Status}" />
+                                <StackPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Get Data" Width="80" Height="32" Margin="0,0,8,0" BorderThickness="1" BorderBrush="White" Style="{StaticResource flat}" Click="Export" />
+                    <Button Content="Delete" Width="74" Height="32" BorderThickness="1" BorderBrush="White" Style="{StaticResource flat}" Click="Erase" />
+                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="68" GlassFrameThickness="0" ResizeBorderThickness="0" />
+    </WindowChrome.WindowChrome>
+    <DockPanel Margin="20,0,20,12">
+        <Grid DockPanel.Dock="Top" Height="68">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <local:Cats Width="52" Height="52" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                <StackPanel Margin="10,0" VerticalAlignment="Center">
+                    <TextBlock Text="anti-rat" FontSize="16" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource flat}" Click="Discord" Cursor="Hand" ToolTip="Join Discord" WindowChrome.IsHitTestVisibleInChrome="True">
+                            <Image Source="/Assets/discord.png" Width="22" Height="22" />
+                        </Button>
+                        <TextBlock Text="by Line" FontSize="12" Opacity="0.75" Margin="6,0" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Text="WrongWay #73" HorizontalAlignment="Center" FontSize="15" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Content="—" Width="36" Height="30" Style="{StaticResource flat}" Click="Shrink" />
+                <Button Content="✕" Width="36" Height="30" Style="{StaticResource flat}" Click="Conceal" />
+            </StackPanel>
+        </Grid>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Right" Content="Add file" Width="90" Height="28" Margin="8,0,0,0" BorderThickness="1" BorderBrush="White" Style="{StaticResource flat}" Click="Pick" />
+            <Button x:Name="again" DockPanel.Dock="Right" Content="Scan again" Width="100" Height="28" BorderThickness="1" BorderBrush="White" Style="{StaticResource flat}" Click="Rescan" />
+            <TextBlock x:Name="status" Opacity="0.8" Margin="0,0,12,0" />
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Patch detection" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,4" />
+        <Grid DockPanel.Dock="Top" Margin="0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" /><ColumnDefinition Width="*" /><ColumnDefinition Width="190" /><ColumnDefinition Width="80" /><ColumnDefinition Width="100" /><ColumnDefinition Width="90" /><ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Icon app" />
+            <TextBlock Grid.Column="1" Text="Name app" />
+            <TextBlock Grid.Column="2" Text="Malware" />
+            <TextBlock Grid.Column="3" Text="Size" />
+            <TextBlock Grid.Column="4" Text="Created" />
+            <TextBlock Grid.Column="5" Text="Status" />
+            <TextBlock Grid.Column="6" Text="Action" HorizontalAlignment="Center" />
+        </Grid>
+        <Border DockPanel.Dock="Top" Height="1" Background="{StaticResource line}" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ItemsControl x:Name="list" ItemTemplate="{StaticResource row}" />
+                <TextBlock x:Name="empty" Text="No threats found" Opacity="0.6" FontSize="15" HorizontalAlignment="Center" Margin="0,80" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

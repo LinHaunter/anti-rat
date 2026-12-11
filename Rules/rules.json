@@ -1,0 +1,13 @@
+[
+  {"Family": "XWorm", "Strong": ["<Xwormmm>"], "Weak": ["StopDDos", "StopReport", "sendPlugin", "OfflineKeylogger Not Enabled", "Content-length: 5235", "$VB$Local_Port", "$VB$Local_Host", "XLogger"], "Need": 4},
+  {"Family": "XWorm", "Strong": [], "Weak": ["startsp", "injRun", "getinfo", "Xinfo", "openhide", "WScript.Shell", "hidefolderfile"], "Need": 7},
+  {"Family": "AgentTesla", "Strong": [], "Weak": ["GetMozillaFromLogins", "AccountConfiguration+username", "MailAccountConfiguration", "KillTorProcess", "SmtpAccountConfiguration", "GetMozillaFromSQLite"], "Need": 6},
+  {"Family": "AsyncRAT", "Strong": ["AsyncMutex_6SI8OkPnk"], "Weak": ["AsyncClient", "Server_Signature", "Pastebin", "Hwid"], "Need": 4},
+  {"Family": "DcRat", "Strong": ["DcRatByqwqdanchun", "DcRatMutex_qwqdanchun"], "Weak": [], "Need": 0},
+  {"Family": "VenomRAT", "Strong": ["VenomRAT_HVNC"], "Weak": [], "Need": 0},
+  {"Family": "Quasar", "Strong": [], "Weak": ["Quasar.Client", "Quasar.Common"], "Need": 2},
+  {"Family": "NanoCore", "Strong": ["NanoCore.ClientPluginHost"], "Weak": [], "Need": 0},
+  {"Family": "Warzone", "Strong": ["warzone160"], "Weak": [], "Need": 0},
+  {"Family": "njRAT", "Strong": [], "Weak": ["|'|'|", "SEE_MASK_NOZONECHECKS", "netsh firewall add allowedprogram", "cmd.exe /c ping 0 -n 2 & del"], "Need": 2},
+  {"Family": "Remcos", "Strong": ["Remcos_Mutex_Inj"], "Weak": ["Remcos restarted by watchdog!", "Mutex_RemWatchdog", "%02i:%02i:%02i:%03i", "* Remcos v"], "Need": 2}
+]
