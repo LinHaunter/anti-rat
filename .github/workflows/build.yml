@@ -1,0 +1,42 @@
+name: build
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet publish anti-rat.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+      - name: test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory test | Out-Null
+          [IO.File]::WriteAllText("$PWD\test\sample.exe", "MZ<Xwormmm>" + ("A" * 2000))
+          $hidden = [byte[]](0x4D,0x5A,0x90,0x00) + [Text.Encoding]::ASCII.GetBytes("<Xwormmm>" + ("A" * 2000))
+          [IO.File]::WriteAllText("$PWD\test\encoded.exe", "MZ" + [Convert]::ToBase64String($hidden))
+          Copy-Item out\anti-rat.exe test\copy.exe
+          Start-Process "$PWD\out\anti-rat.exe" -ArgumentList '--check', "`"$PWD\test`"", '"C:\Program Files"' -WorkingDirectory $PWD -Wait
+          Get-Content report.txt
+          if (Select-String -Path report.txt -Pattern 'copy.exe') { exit 1 }
+          foreach ($name in 'sample.exe', 'encoded.exe') {
+            if (-not (Select-String -Path report.txt -Pattern $name)) { exit 1 }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anti-rat
+          path: out
+      - name: release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Remove-Item out\*.pdb -ErrorAction SilentlyContinue
+          Compress-Archive -Path out\* -DestinationPath anti-rat.zip
+          gh release create "v1.0.${{ github.run_number }}" anti-rat.zip --target ${{ github.sha }} --title "anti-rat 1.0.${{ github.run_number }}" --notes "Unpack and run anti-rat.exe as administrator."
